@@ -1,0 +1,18 @@
+<div class="contac"></div>
+    <h2>Bienvenido a la pagina de consulta de Productos</h2>
+    <p>Desde aca podras consular el producto que desees por ID</p>
+    <button (click)="regresar()">Regresar</button>
+
+<form (ngSubmit)="Consult()">
+    <div class="col">
+        <mat-form-field>
+            <mat-label>Id de Producto</mat-label>
+            <input matInput placeholder="id de producto" [(ngModel)]="id" name="id" type="number">
+        </mat-form-field>
+    </div>
+
+    <div class="button">
+        <button type="submit">Consultar</button>
+
+    </div>
+</form>

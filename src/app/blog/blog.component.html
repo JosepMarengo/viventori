@@ -1,0 +1,70 @@
+<div class="inicio">
+    <h1>Bienvenido a Viventori</h1>
+    <h2>Desde aqui podras ver el detalle de producto</h2>
+    <button (click)="regresar()">Regresar al inicio</button>
+    <br>
+    <br>
+    <!-- <button (click)="save()">Registra vino"</button> -->
+
+    <!-- para concatenar a nuestro fomulario los datos del back-->
+    <form class="m-4"[formGroup]="inicioform" (ngSubmit)="updateProduct()">
+        <div class="row">
+            <div class="col-6">
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Nombre del productos</mat-label>
+                    <br>
+                    <input matInput placeholder="nombre" formControlName="title">
+                    <mat-error *ngIf="inicioform.controls['title'].hasError('required')">
+                        el nombre es requerido<strong>requeridos</strong>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <div class="col-6">
+                <mat-form-field appearance="outline">
+                    <mat-label>Precio del producto</mat-label>
+                    <br>
+                    <input matInput placeholder="Precio" formControlName="price">
+                    <mat-error *ngIf="inicioform.controls['price'].hasError('required')">
+                        el precio es requerido<strong>requeridos</strong>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <div class="col-6">
+                <mat-form-field appearance="outline">
+                    <mat-label>Categoria por ID</mat-label>
+                    <br>
+                    <input matInput type="number" placeholder="Categoria" formControlName="categoryId">
+                    <mat-error *ngIf="inicioform.controls['categoryId'].hasError('required')">
+                        ID requerido <strong>requeridos</strong>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            
+            <mat-card-content>
+                <div class="row">
+                  <div class="col">
+                    <mat-form-field class="full-width" appearance="outline">
+                      <mat-label>Descripción</mat-label>
+                      <textarea matInput placeholder="Descripción" formControlName="description"></textarea>
+                      <mat-error *ngIf="inicioform.controls['description'].hasError('required')">
+                        la Descripción es requerida <strong>requeridos</strong>
+                    </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </mat-card-content>
+
+           
+            
+              <div>
+                <mat-card-actions>
+                <button type="button"(click)="updateProduct()">Actualizar</button>
+                </mat-card-actions>
+            </div>
+        </div>
+
+    </form>
+</div>
